@@ -1,0 +1,26 @@
+cff-version: 1.2.0
+message: "If you use this work or its formalization, please cite it as below."
+title: "The First Levine–Weinberger Threshold μ_d+1 < λ_1 on Every Bounded Open Set in ℝ^d"
+version: "1.0.0"
+type: software
+authors:
+  - given-names: "Linh V. H."
+    family-names: "Le"
+    orcid: "https://orcid.org/0009-0009-4743-5806"
+abstract: "Levine and Weinberger proved in 1986 that the Neumann eigenvalues μ_j and Dirichlet eigenvalues λ_k of the Laplacian on a bounded convex domain in ℝ^d satisfy μ_k+d ≤ λ_k, and the same inequality is conjectured for all bounded domains. We prove the first case k = 1 in every dimension, with a uniform gap: for every d ≥ 2 and every nonempty bounded open set Ω ⊂ ℝ^d we have μ_d+1(Ω) ≤ c_d λ_1(Ω), where c_2 = 14/15, c_d ≤ 199/200 for all d ≥ 3, and lim sup_d→∞ c_d ≤ 4/e². No convexity, connectivity, or boundary regularity is assumed. Previously the case k = 1 was known for planar Lipschitz domains and for d ≥ 12. Affine test functions settle every set that is not thin in some direction; for a thin set, a symmetrization argument forces excess volume over the Faber–Krahn ball, and a Hilbert–Schmidt count of plane waves along the hyperplane orthogonal to the thin direction converts this excess into more than d Neumann levels below λ_1."
+license: "Apache-2.0"
+repository-code: "https://github.com/linh-math-proofs/levine-weinberger-first-threshold-all-dimensions"
+date-released: "2026-12-22"
+doi: "10.5281/zenodo.25546256"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25546256"
+    description: "Zenodo Concept DOI (always resolves to the latest version)"
+keywords:
+  - "mathematics"
+  - "Dirichlet and Neumann eigenvalues"
+  - "Levine–Weinberger conjecture"
+  - "eigenvalue inequalities"
+  - "Kröger bound"
+  - "Faber–Krahn inequality"
+  - "symmetrization"

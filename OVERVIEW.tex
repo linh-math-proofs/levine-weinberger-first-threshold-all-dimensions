@@ -1,0 +1,52 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.85in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,xcolor,tikz}
+\usepackage[colorlinks=true,linkcolor=blue!45!black,citecolor=green!40!black,urlcolor=blue!45!black]{hyperref}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\pagestyle{empty}
+
+\begin{document}
+
+\begin{center}
+{\large\bfseries The First Levine--Weinberger Threshold $\mu_{d+1}<\lambda_1$ in All Dimensions}\\[3pt]
+{\small Overview of the Research Note \quad Linh V. H. Le}
+\end{center}
+
+\paragraph{Problem.} Levine and Weinberger (1986) proved $\mu_{k+d}(\Omega)\le\lambda_k(\Omega)$ for the Neumann and Dirichlet eigenvalues of every bounded convex domain $\Omega\subset\mathbb R^d$; the same shift is conjectured for all bounded domains. For general domains and all $k$, only the shift $1$ (Friedlander, Filonov) was known in every dimension. At the first threshold $k=1$, Filonov (2026) proved $\mu_3<\lambda_1$ for all $d\ge3$, and, through Kr\"oger's counting bound, $\mu_{d+1}\le\lambda_1$ for $d\ge12$ on bounded domains with compact $H^1\hookrightarrow L^2$. In the plane, Tang and Zhang (2026) proved $\mu_3<\lambda_1$ for bounded Lipschitz domains, and Li, Tang, Wang and Zhang (2026) the sharp shift $\mu_{k+2}<\lambda_k$ for all $k$. The range $3\le d\le11$ was open.
+
+\paragraph{Result.} For every $d\ge2$ and every nonempty bounded open set $\Omega\subset\mathbb R^d$, with no regularity, convexity or connectivity assumed,
+\[
+\boxed{\ \mu_{d+1}(\Omega)\le c_d\,\lambda_1(\Omega),\qquad c_2=\tfrac{14}{15},\quad c_d\le\tfrac{199}{200}\ (d\ge3),\quad \limsup_{d\to\infty}c_d\le\tfrac{4}{e^2}.\ }
+\]
+Here $\mu_k$ are Neumann min--max levels (eigenvalues when $H^1\hookrightarrow L^2$ is compact).
+
+\paragraph{Mechanism.} Two scale-invariant numbers drive the proof: the Faber--Krahn volume ratio $V_{\mathrm{FK}}\ge1$ of $|\Omega|$ to the volume of the ball with the same $\lambda_1$, and the minimal normalized variance $\theta_{\min}=\lambda_1\min_e\operatorname{Var}_\Omega(x\cdot e)$.
+
+\smallskip
+{\centering
+\begin{tikzpicture}[x=1mm,y=1mm,box/.style={draw=blue!45!black,rounded corners=2pt,fill=blue!4,align=flush center,font=\footnotesize,inner sep=2.5pt,text width=34mm,minimum height=12mm},lab/.style={font=\scriptsize,fill=white,inner sep=1pt},>={Stealth[length=2mm]}]
+\node[box] (aff) at (0,0) {\textbf{Affine trial space}\\ $\mu_{d+1}/\lambda_1\le1/\theta_{\min}$};
+\node[box] (vol) at (50,0) {\textbf{Thin $\Rightarrow$ large}\\ $\theta_{\min}<\tfrac{200}{199}$\\ forces large $V_{\mathrm{FK}}$};
+\node[box,text width=38mm] (eq) at (102,0) {\textbf{Equatorial count}\\ $N^{\mathcal N}_-\big(\tfrac{199}{200}\lambda_1\big)>d$};
+\node[box] (fold) at (50,-17) {\textbf{Two-fold folding}\\ bound on $\mu_4$};
+\node[box,text width=38mm] (kr) at (102,-17) {\textbf{Kr\"oger count}\\ at $V_{\mathrm{FK}}\ge1$};
+\node[box] (pl) at (0,-17) {\textbf{$d=2$}: folding,\\ conductivity bound,\\ Helmholtz projection};
+\draw[->] (aff) -- node[lab,above=1pt]{$3\le d\le5$} (vol);
+\draw[->] (vol) -- node[lab,above=1pt]{$d=4,5$} (eq);
+\draw[->] (aff.north) .. controls +(0,6) and +(0,6) .. node[lab,above]{$6\le d\le11$} (eq.north);
+\draw[->] (vol) -- node[lab,right=1pt]{$d=3$, $V_{\mathrm{FK}}>\tfrac{59}{50}$} (fold);
+\draw[<-] (kr.east) -- ++(6,0) node[lab,right]{$d\ge12$};
+\end{tikzpicture}\par}
+\smallskip
+\noindent{\small For $3\le d\le11$ the affine bound closes $\theta_{\min}\ge\frac{200}{199}$; otherwise follow the arrow for $d$. $N^{\mathcal N}_-(s)$ counts Neumann levels below $s$.}
+
+\begin{itemize}\setlength\itemsep{1pt}
+\item \emph{Thin implies large.} Anisotropic rescaling and Schwarz symmetrization move the first Dirichlet eigenfunction to a radial function on the unit ball with the same $L^1$ mass, which a closed-form Bessel resolvent identity bounds below; integrating by parts turns large $L^1$ mass into large variance, so a near-ball set cannot be thin.
+\item \emph{Equatorial counting.} For $\Omega$ thin in direction $e_1$, plane waves with frequencies in $e_1^\perp$ pay no energy along $e_1$, and thinness bounds the $L^2$ norm of the fiber-length function; a Hilbert--Schmidt trace bound counts more than $d$ Neumann levels below $\tfrac{199}{200}\lambda_1$ for $4\le d\le11$. For $d\ge12$ the full Kr\"oger count suffices at $V_{\mathrm{FK}}=1$.
+\item \emph{Low dimensions.} In $d=3$, large volume is handled by a two-fold spherical folding bound on $\mu_4$ with the volume of four balls, extending Bucur--Henrot via a mod-$2$ count. In $d=2$, one-fold folding handles large $V_{\mathrm{FK}}$ and, with a two-disk isoperimetric inequality for a conductivity level $\sigma_1$, large $\lambda_1/\sigma_1$; otherwise a Helmholtz decomposition of the first Dirichlet eigenfunction times a fixed vector yields Neumann trial functions. The regimes balance at $\tfrac{14}{15}$.
+\end{itemize}
+
+\paragraph{Trust boundary.} The proof is analytic, complete in the note, and not formalized in Lean; every constant is certified by elementary bounds written out there. The known cases $d=2$ and $d\ge12$ are reproved without compactness, with explicit constants.
+
+\end{document}
